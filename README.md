@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Version:</strong> 0.9.0 (Pre-1.0 Public Release Candidate) &nbsp;•&nbsp;
+  <strong>Version:</strong> v1.0.0 &nbsp;•&nbsp;
   <strong>Platform:</strong> Windows 10 / 11 (x64) &nbsp;•&nbsp;
   <strong>Runtime:</strong> .NET 8 Desktop &nbsp;•&nbsp;
   Made by <a href="https://github.com/KingPlutoRequiem"><strong>KingPlutoRequiem</strong></a>
@@ -87,7 +87,7 @@ dotnet run --project src/PcPerfDashboard.App/PcPerfDashboard.App.csproj -c Relea
 ### Packaging a Local Release
 
 ```powershell
-.\scripts\build-release.ps1 -Version "0.9.0"
+.\scripts\build-release.ps1 -Version "1.0.0"
 ```
 
 > **Note on Code Signing**: Community release builds produced by the automated workflow are currently **unsigned** (not signed with a commercial EV/OV Authenticode certificate). Windows SmartScreen may prompt on first launch for unsigned executables.

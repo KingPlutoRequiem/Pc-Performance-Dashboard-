@@ -156,7 +156,7 @@
 
             <!-- About / Attribution -->
             <TextBlock HorizontalAlignment="Center" Margin="0,12,0,4" FontSize="12" Foreground="{DynamicResource TextMutedBrush}">
-                <Run Text="PC Performance Dashboard v0.9.0  •  Made by "/>
+                <Run Text="PC Performance Dashboard v1.0.0  •  Made by "/>
                 <Hyperlink NavigateUri="https://github.com/KingPlutoRequiem" RequestNavigate="AuthorLink_RequestNavigate" Foreground="{DynamicResource AccentBrush}">
                     <Run Text="KingPlutoRequiem"/>
                 </Hyperlink>

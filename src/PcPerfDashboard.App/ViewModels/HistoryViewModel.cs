@@ -72,6 +72,13 @@ public sealed partial class HistoryViewModel : ObservableObject
     [RelayCommand]
     private void ClearHistory()
     {
+        var confirm = MessageBox.Show(
+            "Clear all recorded performance history from memory? Exported files will not be deleted.",
+            "Clear Performance History",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Question);
+        if (confirm != MessageBoxResult.Yes) return;
+
         _history.Clear();
         RefreshCharts();
     }

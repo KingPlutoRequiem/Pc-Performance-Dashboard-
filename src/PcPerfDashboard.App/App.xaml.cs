@@ -49,7 +49,7 @@ public partial class App : Application
         }
 
         _logger = new DiagnosticLogger();
-        _logger.Info("App", $"Starting PC Performance Dashboard v0.9.0 (Elevated: {PrivilegeService.IsCurrentProcessElevated()})...");
+        _logger.Info("App", $"Starting PC Performance Dashboard {Core.AppInfo.DisplayVersion} (Elevated: {PrivilegeService.IsCurrentProcessElevated()})...");
 
         DispatcherUnhandledException += (_, args) =>
         {

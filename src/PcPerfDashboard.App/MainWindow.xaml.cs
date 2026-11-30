@@ -1,6 +1,8 @@
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
+using System.Windows.Media.Animation;
 using PcPerfDashboard.App.ViewModels;
 using PcPerfDashboard.Core.Interfaces;
 using PcPerfDashboard.Core.Models;
@@ -24,6 +26,31 @@ public partial class MainWindow : Window
         DataContext = viewModel;
         _settings = settings;
         _settings.SettingsChanged += (_, s) => Dispatcher.Invoke(() => ApplyDwmBackdrop(s.Theme));
+        Loaded += OnWindowLoaded;
+    }
+
+    private void OnWindowLoaded(object sender, RoutedEventArgs e)
+    {
+        if (SystemParameters.ClientAreaAnimation &&
+            TryFindResource("SignatureShineStoryboard") is Storyboard sb)
+        {
+            sb.Begin(this, true);
+        }
+    }
+
+    private void DeveloperSignature_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo("https://github.com/KingPlutoRequiem")
+            {
+                UseShellExecute = true
+            });
+        }
+        catch
+        {
+            // Ignore external browser launch errors gracefully
+        }
     }
 
     protected override void OnSourceInitialized(EventArgs e)

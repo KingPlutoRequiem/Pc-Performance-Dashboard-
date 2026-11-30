@@ -15,13 +15,40 @@
     </WindowChrome.WindowChrome>
 
     <Window.InputBindings>
-        <KeyBinding Key="F1" Command="{Binding Tutorial.StartFullTutorialCommand}"/>
+        <KeyBinding Key="F1" Command="{Binding Tutorial.OpenHelpCenterCommand}"/>
         <KeyBinding Key="G" Modifiers="Control" Command="{Binding ToggleGamingModeCommand}"/>
         <KeyBinding Key="O" Modifiers="Control" Command="{Binding Overlay.ToggleOverlayCommand}"/>
         <KeyBinding Key="P" Modifiers="Control" Command="{Binding TogglePauseCommand}"/>
     </Window.InputBindings>
 
     <Window.Resources>
+        <!-- Periodic restrained shine animation across the developer signature -->
+        <Storyboard x:Key="SignatureShineStoryboard" RepeatBehavior="Forever">
+            <DoubleAnimation Storyboard.TargetName="ShineStop1" Storyboard.TargetProperty="Offset"
+                             From="-0.45" To="1.15" BeginTime="0:0:1.5" Duration="0:0:1.1">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseInOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="ShineStop2" Storyboard.TargetProperty="Offset"
+                             From="-0.25" To="1.35" BeginTime="0:0:1.5" Duration="0:0:1.1">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseInOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="ShineStop3" Storyboard.TargetProperty="Offset"
+                             From="-0.05" To="1.55" BeginTime="0:0:1.5" Duration="0:0:1.1">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseInOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="ShineOverlayText" Storyboard.TargetProperty="Opacity"
+                             From="0" To="0.9" BeginTime="0:0:1.5" Duration="0:0:0.25"/>
+            <DoubleAnimation Storyboard.TargetName="ShineOverlayText" Storyboard.TargetProperty="Opacity"
+                             From="0.9" To="0" BeginTime="0:0:2.35" Duration="0:0:0.35"/>
+            <DoubleAnimation Storyboard.TargetName="ShineOverlayText" Storyboard.TargetProperty="Opacity"
+                             To="0" BeginTime="0:0:2.7" Duration="0:0:4.0"/>
+        </Storyboard>
         <DataTemplate DataType="{x:Type vm:OverviewViewModel}"><views:OverviewView/></DataTemplate>
         <DataTemplate DataType="{x:Type vm:GamingModeViewModel}"><views:GamingModeView/></DataTemplate>
         <DataTemplate DataType="{x:Type vm:CpuViewModel}"><views:CpuView/></DataTemplate>
@@ -60,7 +87,7 @@
                         </Border>
                         <StackPanel VerticalAlignment="Center">
                             <TextBlock Text="PC Performance" FontSize="13.5" FontWeight="Bold"/>
-                            <TextBlock Text="Command Center 2.0" FontSize="10.5" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold"/>
+                            <TextBlock Text="Command Center v1.0.0" FontSize="10.5" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold"/>
                         </StackPanel>
                     </StackPanel>
 
@@ -250,6 +277,7 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="42"/>
                     <RowDefinition Height="*"/>
+                    <RowDefinition Height="32"/>
                 </Grid.RowDefinitions>
 
                 <!-- Custom Titlebar -->
@@ -263,9 +291,9 @@
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                             <Button Style="{StaticResource ActionButtonStyle}"
                                     WindowChrome.IsHitTestVisibleInChrome="True"
-                                    Command="{Binding Tutorial.StartFullTutorialCommand}"
-                                    ToolTip="Start Interactive Guided Tour &amp; Setup (F1)"
-                                    AutomationProperties.Name="Help and Guided Tour"
+                                    Command="{Binding Tutorial.OpenHelpCenterCommand}"
+                                    ToolTip="Searchable Help Center &amp; Guided Tour (F1)"
+                                    AutomationProperties.Name="Help Center and Guided Tour"
                                     Margin="0,0,8,0" Padding="9,4" Content="?"/>
 
                             <Button Style="{StaticResource ActionButtonStyle}"
@@ -461,8 +489,117 @@
                                 </StackPanel>
                             </Border>
                         </Border>
+
+                        <!-- Searchable Help Center & Metric Glossary -->
+                        <Border Background="#9905080F" Visibility="{Binding Tutorial.IsHelpCenter, Converter={StaticResource BoolToVis}}">
+                            <Border Background="{DynamicResource BgPopupBrush}" BorderBrush="{DynamicResource AccentBrush}"
+                                    BorderThickness="1" CornerRadius="12" Padding="22" Width="560" MaxHeight="560"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <DockPanel>
+                                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                                        <StackPanel>
+                                            <TextBlock Text="HELP CENTER &amp; METRIC GLOSSARY" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}"/>
+                                            <TextBlock Text="Search definitions, permissions &amp; troubleshooting" FontSize="17" FontWeight="SemiBold"/>
+                                        </StackPanel>
+                                        <Button Style="{StaticResource ActionButtonStyle}" Command="{Binding Tutorial.CloseHelpCenterCommand}"
+                                                Content="Close" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                                    </DockPanel>
+
+                                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButtonStyle}"
+                                                Command="{Binding Tutorial.StartFullTutorialCommand}"
+                                                Content="Start Guided Tour" Margin="8,0,0,0"/>
+                                        <TextBox Text="{Binding Tutorial.HelpSearchText, UpdateSourceTrigger=PropertyChanged}"
+                                                 ToolTip="Type to search metrics (e.g. VRAM, 1% Low, MSR, RTSS)"/>
+                                    </DockPanel>
+
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <ItemsControl ItemsSource="{Binding Tutorial.FilteredHelpTopics}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                                            BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,8">
+                                                        <StackPanel>
+                                                            <DockPanel>
+                                                                <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="SemiBold"/>
+                                                                <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="4" Padding="6,1" HorizontalAlignment="Right">
+                                                                    <TextBlock Text="{Binding Category}" FontSize="10.5" Foreground="{DynamicResource AccentBrush}"/>
+                                                                </Border>
+                                                            </DockPanel>
+                                                            <TextBlock Text="{Binding Explanation}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"
+                                                                       TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </DockPanel>
+                            </Border>
+                        </Border>
                     </Grid>
                 </Grid>
+
+                <!-- Bottom Status Footer with Developer Signature -->
+                <Border Grid.Row="2" Background="{DynamicResource BgPrimaryBrush}"
+                        BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0"
+                        Padding="18,0">
+                    <DockPanel VerticalAlignment="Center">
+                        <TextBlock Text="Shortcuts: F1 Help  •  Ctrl+G Gaming Mode  •  Ctrl+O Overlay  •  Ctrl+P Pause"
+                                   FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+
+                        <Button x:Name="DeveloperSignatureButton"
+                                HorizontalAlignment="Right" VerticalAlignment="Center"
+                                Cursor="Hand"
+                                Focusable="True" IsTabStop="True"
+                                FocusVisualStyle="{StaticResource AccessibleFocusVisual}"
+                                ToolTip="Visit KingPlutoRequiem on GitHub"
+                                AutomationProperties.Name="Made by KingPlutoRequiem — Visit KingPlutoRequiem on GitHub"
+                                Click="DeveloperSignature_Click">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="SigBorder" Background="Transparent" CornerRadius="5" Padding="8,3">
+                                        <ContentPresenter/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="SigBorder" Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+                                            <Setter TargetName="SigBorder" Property="Effect">
+                                                <Setter.Value>
+                                                    <DropShadowEffect Color="#38BDF8" BlurRadius="10" ShadowDepth="0" Opacity="0.45"/>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                            <Grid>
+                                <TextBlock x:Name="BaseSignatureText"
+                                           Text="Made by KingPlutoRequiem"
+                                           FontSize="11.5" FontWeight="SemiBold">
+                                    <TextBlock.Foreground>
+                                        <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                            <GradientStop Color="#38BDF8" Offset="0.0"/>
+                                            <GradientStop Color="#A78BFA" Offset="1.0"/>
+                                        </LinearGradientBrush>
+                                    </TextBlock.Foreground>
+                                </TextBlock>
+                                <TextBlock x:Name="ShineOverlayText"
+                                           Text="Made by KingPlutoRequiem"
+                                           FontSize="11.5" FontWeight="SemiBold"
+                                           Opacity="0" IsHitTestVisible="False">
+                                    <TextBlock.Foreground>
+                                        <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                            <GradientStop x:Name="ShineStop1" Color="#00FFFFFF" Offset="-0.45"/>
+                                            <GradientStop x:Name="ShineStop2" Color="#E6FFFFFF" Offset="-0.25"/>
+                                            <GradientStop x:Name="ShineStop3" Color="#00FFFFFF" Offset="-0.05"/>
+                                        </LinearGradientBrush>
+                                    </TextBlock.Foreground>
+                                </TextBlock>
+                            </Grid>
+                        </Button>
+                    </DockPanel>
+                </Border>
             </Grid>
         </Grid>
     </Border>

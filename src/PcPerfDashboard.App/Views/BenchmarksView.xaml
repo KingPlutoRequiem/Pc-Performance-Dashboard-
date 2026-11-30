@@ -59,6 +59,10 @@
         <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}">
             <DockPanel>
                 <TextBlock DockPanel.Dock="Top" Text="BENCHMARK HISTORY &amp; COMPARISON" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,10"/>
+                <TextBlock DockPanel.Dock="Top"
+                           Text="No benchmark runs saved yet. Run any CPU, GPU, Memory, or Storage test above to record repeatable baseline scores."
+                           FontSize="12" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,8"
+                           Visibility="{Binding History.Count, Converter={StaticResource CountToVis}}"/>
                 <DataGrid ItemsSource="{Binding History}" AutoGenerateColumns="False" IsReadOnly="True"
                           Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}"
                           BorderThickness="0" RowBackground="{DynamicResource BgInputBrush}"

@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PcPerfDashboard.Core.Interfaces;
@@ -11,8 +12,11 @@ public enum TutorialStage
     Welcome,
     GuidedTour,
     Wizard,
-    Completed
+    Completed,
+    HelpCenter
 }
+
+public sealed record HelpTopic(string Title, string Category, string Explanation);
 
 public sealed record TutorialStepInfo(
     int StepNumber,
@@ -82,6 +86,23 @@ public sealed partial class TutorialViewModel : ObservableObject
     [ObservableProperty] private NetworkSpeedUnit _wizardNetUnit;
     [ObservableProperty] private int _wizardRefreshMs;
     [ObservableProperty] private bool _wizardAutoMonitorGames;
+    [ObservableProperty] private string _helpSearchText = "";
+
+    private readonly IReadOnlyList<HelpTopic> _allHelpTopics =
+    [
+        new("CPU Utilization", "Processor", "Shows how much of your processor's available computing capacity is currently being used across all cores and threads."),
+        new("VRAM (Video Memory)", "Graphics", "Dedicated high-speed memory on your graphics card used for game textures, shaders, and frame buffers."),
+        new("1% Low & 0.1% Low FPS", "Gaming", "Represents the lowest-performing 1% and 0.1% of rendered frames—lower numbers indicate noticeable stutters even when average FPS looks high."),
+        new("Frame Time (ms)", "Gaming", "Time in milliseconds taken to render a single frame. Steady, flat frame times feel smoother than erratic spikes."),
+        new("RTSS FPS Source", "Gaming", "Reads live frame rates safely from RivaTuner Statistics Server (included with MSI Afterburner) without injecting DLLs into games."),
+        new("Available vs Cached RAM", "Memory", "Available RAM is ready for apps immediately. Cached RAM holds recently accessed files for faster loading and is freed automatically when needed."),
+        new("Committed Memory & Page File", "Memory", "Total virtual memory reserved by Windows across physical RAM and the disk Page File."),
+        new("Storage Response Time (ms)", "Storage", "Average time taken for a drive to complete a read or write operation. NVMe SSDs are typically under 1 ms."),
+        new("Administrator Privileges (UAC)", "Permissions", "Core metrics work as Standard User. CPU package temperature, package power, and some fan/SMART sensors require Administrator privileges to read kernel MSRs."),
+        new("Monitoring Profiles", "Performance", "Desktop mode polls normally; Gaming mode pauses heavy background UI refreshes; LowResource mode slows polling for minimal overhead.")
+    ];
+
+    public ObservableCollection<HelpTopic> FilteredHelpTopics { get; } = [];
 
     public AppThemeMode[] ThemeOptions { get; } = [AppThemeMode.Dark, AppThemeMode.Light];
     public TemperatureUnit[] TempUnitOptions { get; } = [TemperatureUnit.Celsius, TemperatureUnit.Fahrenheit];
@@ -93,13 +114,17 @@ public sealed partial class TutorialViewModel : ObservableObject
     public bool IsTour => Stage == TutorialStage.GuidedTour;
     public bool IsWizard => Stage == TutorialStage.Wizard;
     public bool IsCompleted => Stage == TutorialStage.Completed;
+    public bool IsHelpCenter => Stage == TutorialStage.HelpCenter;
 
     public TutorialViewModel(ISettingsService settings, Action<NavPage> navigate)
     {
         _settings = settings;
         _navigate = navigate;
         SyncWizardFromSettings();
+        RefreshHelpFilter();
     }
+
+    partial void OnHelpSearchTextChanged(string value) => RefreshHelpFilter();
 
     partial void OnStageChanged(TutorialStage value)
     {
@@ -108,6 +133,33 @@ public sealed partial class TutorialViewModel : ObservableObject
         OnPropertyChanged(nameof(IsTour));
         OnPropertyChanged(nameof(IsWizard));
         OnPropertyChanged(nameof(IsCompleted));
+        OnPropertyChanged(nameof(IsHelpCenter));
+    }
+
+    [RelayCommand]
+    public void OpenHelpCenter()
+    {
+        RefreshHelpFilter();
+        Stage = TutorialStage.HelpCenter;
+    }
+
+    [RelayCommand]
+    public void CloseHelpCenter() => Stage = TutorialStage.Hidden;
+
+    private void RefreshHelpFilter()
+    {
+        FilteredHelpTopics.Clear();
+        string q = HelpSearchText?.Trim() ?? "";
+        foreach (var t in _allHelpTopics)
+        {
+            if (string.IsNullOrEmpty(q) ||
+                t.Title.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                t.Category.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                t.Explanation.Contains(q, StringComparison.OrdinalIgnoreCase))
+            {
+                FilteredHelpTopics.Add(t);
+            }
+        }
     }
 
     public void CheckFirstRun()

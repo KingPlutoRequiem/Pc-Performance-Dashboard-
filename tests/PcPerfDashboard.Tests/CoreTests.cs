@@ -448,4 +448,12 @@ public sealed class CoreTests
             Assert.Contains("Administrator", diag.DetailsText);
         }
     }
+
+    [Fact]
+    public void AppInfo_ReportsOfficialV1Version()
+    {
+        Assert.Equal("1.0.0", PcPerfDashboard.Core.AppInfo.Version);
+        Assert.Equal("v1.0.0", PcPerfDashboard.Core.AppInfo.DisplayVersion);
+        Assert.Equal("1.0.0.0", typeof(PcPerfDashboard.Core.AppInfo).Assembly.GetName().Version?.ToString());
+    }
 }

@@ -191,6 +191,13 @@ public sealed partial class SettingsViewModel : ObservableObject
     [RelayCommand]
     private void ResetSettings()
     {
+        var confirm = MessageBox.Show(
+            "Reset all preferences, alert thresholds, and polling intervals back to default values?",
+            "Reset Settings",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Question);
+        if (confirm != MessageBoxResult.Yes) return;
+
         _settingsService.ResetToDefaults();
         LoadFrom(_settingsService.Current);
         _applyTheme(_settingsService.Current.Theme);

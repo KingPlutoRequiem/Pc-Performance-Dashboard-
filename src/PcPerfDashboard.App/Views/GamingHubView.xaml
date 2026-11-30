@@ -75,6 +75,10 @@
             <Border Style="{StaticResource CardBorderStyle}" Grid.Column="1" Margin="6,0,0,0">
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Top" Text="SESSION HISTORY &amp; COMPARISON" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,10"/>
+                    <TextBlock DockPanel.Dock="Top"
+                               Text="No gaming sessions recorded yet. Launch any registered game to automatically record FPS, CPU, GPU, and thermal averages."
+                               FontSize="12" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,8,0,8"
+                               Visibility="{Binding Sessions.Count, Converter={StaticResource CountToVis}}"/>
                     <DataGrid ItemsSource="{Binding Sessions}" AutoGenerateColumns="False" IsReadOnly="True"
                               Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}"
                               BorderThickness="0" RowBackground="{DynamicResource BgInputBrush}"

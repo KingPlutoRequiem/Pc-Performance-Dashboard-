@@ -9,7 +9,8 @@
             <!-- Primary Hardware Cards Row -->
             <UniformGrid Columns="3" Margin="0,0,0,12">
                 <!-- CPU Card -->
-                <Button Style="{StaticResource InteractiveCardStyle}" Command="{Binding OpenCpuCommand}" Margin="0,0,8,0">
+                <Button Style="{StaticResource InteractiveCardStyle}" Command="{Binding OpenCpuCommand}" Margin="0,0,8,0"
+                        ToolTip="Processor workload, clock speed, and package power. Click for per-core &amp; per-thread details.">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -17,7 +18,7 @@
                             <RowDefinition Height="60"/>
                         </Grid.RowDefinitions>
                         <DockPanel>
-                            <TextBlock Text="CPU" Style="{StaticResource CardTitleStyle}"/>
+                            <TextBlock Text="CPU  •  PROCESSOR" Style="{StaticResource CardTitleStyle}"/>
                             <TextBlock Text="{Binding CpuTempText}" HorizontalAlignment="Right" FontSize="12"
                                        Foreground="{DynamicResource CpuBrush}" FontWeight="SemiBold"/>
                         </DockPanel>
@@ -39,7 +40,8 @@
                 </Button>
 
                 <!-- GPU Card -->
-                <Button Style="{StaticResource InteractiveCardStyle}" Command="{Binding OpenGpuCommand}" Margin="4,0,4,0">
+                <Button Style="{StaticResource InteractiveCardStyle}" Command="{Binding OpenGpuCommand}" Margin="4,0,4,0"
+                        ToolTip="Graphics rendering utilization, dedicated VRAM, temperature, and power. Click to inspect all GPUs.">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -47,7 +49,7 @@
                             <RowDefinition Height="60"/>
                         </Grid.RowDefinitions>
                         <DockPanel>
-                            <TextBlock Text="GPU" Style="{StaticResource CardTitleStyle}"/>
+                            <TextBlock Text="GPU  •  GRAPHICS" Style="{StaticResource CardTitleStyle}"/>
                             <TextBlock Text="{Binding GpuTempText}" HorizontalAlignment="Right" FontSize="12"
                                        Foreground="{DynamicResource GpuBrush}" FontWeight="SemiBold"/>
                         </DockPanel>
@@ -70,7 +72,8 @@
                 </Button>
 
                 <!-- RAM Card -->
-                <Button Style="{StaticResource InteractiveCardStyle}" Command="{Binding OpenMemoryCommand}" Margin="8,0,0,0">
+                <Button Style="{StaticResource InteractiveCardStyle}" Command="{Binding OpenMemoryCommand}" Margin="8,0,0,0"
+                        ToolTip="Active system memory used by Windows and running apps. Click for memory modules &amp; top apps.">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -78,7 +81,7 @@
                             <RowDefinition Height="60"/>
                         </Grid.RowDefinitions>
                         <DockPanel>
-                            <TextBlock Text="MEMORY" Style="{StaticResource CardTitleStyle}"/>
+                            <TextBlock Text="MEMORY  •  RAM" Style="{StaticResource CardTitleStyle}"/>
                             <TextBlock Text="{Binding RamSpeedText}" HorizontalAlignment="Right" FontSize="11"
                                        Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </DockPanel>

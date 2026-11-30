@@ -508,6 +508,13 @@ public sealed partial class AlertsViewModel : ObservableObject
     [RelayCommand]
     private void ClearHistory()
     {
+        var confirm = MessageBox.Show(
+            "Clear the alert history log?",
+            "Clear Alert History",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Question);
+        if (confirm != MessageBoxResult.Yes) return;
+
         _alertService.ClearHistory();
         AlertHistory.Clear();
     }

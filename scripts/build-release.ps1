@@ -3,7 +3,7 @@
     Builds, tests, and packages PC Performance Dashboard for Windows distribution.
 #>
 param(
-    [string]$Version = "0.9.0",
+    [string]$Version = "1.0.0",
     [switch]$SelfContained,
     [switch]$SkipTests
 )
