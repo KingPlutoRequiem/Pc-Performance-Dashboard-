@@ -23,6 +23,43 @@
 
 It never fabricates sensor values—when a hardware sensor or driver metric is unavailable or requires Windows Administrator privileges, the interface clearly states why.
 
+## Screenshots
+
+> Add your PNG files into [`assets/screenshots/`](assets/screenshots/HOW_TO_ADD_SCREENSHOTS.md) and uncomment the sections below before publishing.
+
+<!--
+### System Overview & Hardware Monitoring
+| System Overview | CPU Monitoring |
+| :---: | :---: |
+| ![System Overview](assets/screenshots/overview.png) | ![CPU Monitoring](assets/screenshots/cpu.png) |
+
+| Multi-GPU Monitoring | Memory & Top Processes |
+| :---: | :---: |
+| ![GPU Monitoring](assets/screenshots/gpu.png) | ![Memory Monitoring](assets/screenshots/memory.png) |
+
+| Storage Drives | Network Activity |
+| :---: | :---: |
+| ![Storage Monitoring](assets/screenshots/storage.png) | ![Network Monitoring](assets/screenshots/network.png) |
+
+### Gaming Command Center
+| Gaming Hub | FPS & Frametime (1% / 0.1% Lows) |
+| :---: | :---: |
+| ![Gaming Hub](assets/screenshots/gaming-hub.png) | ![FPS & Frametime](assets/screenshots/fps-frametime.png) |
+
+| Floating Performance Overlay | Benchmark Center |
+| :---: | :---: |
+| ![Performance Overlay](assets/screenshots/overlay.png) | ![Benchmark Center](assets/screenshots/benchmarks.png) |
+
+### System, History & Settings
+| System Health & Diagnostics | Process Inspector |
+| :---: | :---: |
+| ![System Health](assets/screenshots/system-health.png) | ![Processes](assets/screenshots/processes.png) |
+
+| 24-Hour Performance History | Settings & Guided Onboarding |
+| :---: | :---: |
+| ![Performance History](assets/screenshots/history.png) | ![Settings](assets/screenshots/settings.png) |
+-->
+
 ## Key Features
 
 ### Hardware Monitoring
