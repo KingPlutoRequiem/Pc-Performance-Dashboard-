@@ -1,0 +1,111 @@
+<UserControl x:Class="PcPerfDashboard.App.Views.FpsFrametimeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PcPerfDashboard.App.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <DockPanel Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="FPS &amp; Frametime Analytics" Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBlock Text="{Binding ProviderStatus}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    <TextBlock Text="{Binding TargetApp}" FontSize="11.5" Foreground="{DynamicResource AccentBrush}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button Style="{StaticResource ActionButtonStyle}" Command="{Binding ResetStatsCommand}" Content="Reset Session" Margin="0,0,8,0"/>
+                    <Button Style="{StaticResource PrimaryButtonStyle}" Command="{Binding ToggleRecordingCommand}">
+                        <TextBlock>
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="Start Recording"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsRecording}" Value="True">
+                                            <Setter Property="Text" Value="Stop Recording"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Button>
+                </StackPanel>
+            </DockPanel>
+
+            <!-- FPS Metrics Row -->
+            <UniformGrid Columns="5" Margin="0,0,0,12">
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,5,0">
+                    <StackPanel>
+                        <TextBlock Text="CURRENT FPS" Style="{StaticResource CardTitleStyle}"/>
+                        <TextBlock Text="{Binding CurrentFpsText}" Style="{StaticResource MetricValueStyle}" Foreground="{DynamicResource GpuBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorderStyle}" Margin="3,0,3,0">
+                    <StackPanel>
+                        <TextBlock Text="AVERAGE FPS" Style="{StaticResource CardTitleStyle}"/>
+                        <TextBlock Text="{Binding AvgFpsText}" Style="{StaticResource MetricValueStyle}" Foreground="{DynamicResource AccentBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorderStyle}" Margin="3,0,3,0"
+                        ToolTip="1% Low FPS: average frame rate of the slowest 1% of frames (indicates micro-stutter).">
+                    <StackPanel>
+                        <TextBlock Text="1% LOW FPS" Style="{StaticResource CardTitleStyle}"/>
+                        <TextBlock Text="{Binding OnePercentLowText}" Style="{StaticResource MetricValueStyle}" Foreground="{DynamicResource WarningBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorderStyle}" Margin="3,0,3,0"
+                        ToolTip="0.1% Low FPS: worst-case frame drops (slowest 0.1% of frames).">
+                    <StackPanel>
+                        <TextBlock Text="0.1% LOW FPS" Style="{StaticResource CardTitleStyle}"/>
+                        <TextBlock Text="{Binding PointOnePercentLowText}" Style="{StaticResource MetricValueStyle}" Foreground="{DynamicResource DangerBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorderStyle}" Margin="5,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="FRAME TIME" Style="{StaticResource CardTitleStyle}"/>
+                        <TextBlock Text="{Binding FrameTimeText}" FontSize="20" FontWeight="Bold" Margin="0,6,0,0"/>
+                        <TextBlock Text="{Binding SpikeCountText}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Frame-Time Graph -->
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="FRAME-TIME GRAPH (ms) — 1% &amp; 0.1% Lows Computed From Frame-Time Samples" Style="{StaticResource CardTitleStyle}"/>
+                        <TextBlock Text="{Binding SamplesCountText}" HorizontalAlignment="Right" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    </DockPanel>
+                    <controls:LiveLineChart Height="180" Values="{Binding FrameTimeHistory}" LineBrush="{DynamicResource AccentBrush}" AutoScale="True" UnitSuffix=" ms"/>
+                    <TextBlock Text="{Binding MinMaxFpsText, StringFormat=Session Min / Max FPS: {0}}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Correlated Hardware Telemetry -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="CORRELATED SYSTEM TELEMETRY" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,10"/>
+                    <UniformGrid Columns="5">
+                        <StackPanel>
+                            <TextBlock Text="GPU Utilization" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                            <TextBlock Text="{Binding GpuUtilText}" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource GpuBrush}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="CPU Utilization" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                            <TextBlock Text="{Binding CpuUtilText}" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource CpuBrush}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="GPU Temperature" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                            <TextBlock Text="{Binding GpuTempText}" FontSize="17" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="GPU Power" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                            <TextBlock Text="{Binding GpuPowerText}" FontSize="17" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Memory Usage" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                            <TextBlock Text="{Binding RamUsageText}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource MemoryBrush}"/>
+                        </StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

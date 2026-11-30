@@ -1,0 +1,80 @@
+<UserControl x:Class="PcPerfDashboard.App.Views.GpuView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PcPerfDashboard.App.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <DockPanel Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="{Binding GpuName}" Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBlock Text="{Binding VendorText}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <ComboBox ItemsSource="{Binding GpuNames}" SelectedIndex="{Binding SelectedIndex}"
+                          HorizontalAlignment="Right" VerticalAlignment="Center" MinWidth="260" Padding="8,5"/>
+            </DockPanel>
+
+            <UniformGrid Columns="4" Margin="0,0,0,12">
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,6,0">
+                    <StackPanel>
+                        <TextBlock Text="GPU UTILIZATION" Style="{StaticResource CardTitleStyle}"/>
+                        <TextBlock Text="{Binding UtilizationText}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource GpuBrush}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorderStyle}" Margin="3,0,3,0">
+                    <StackPanel>
+                        <TextBlock Text="TEMPERATURE" Style="{StaticResource CardTitleStyle}"/>
+                        <TextBlock Text="{Binding TemperatureText}" FontSize="22" FontWeight="Bold" Margin="0,6,0,0"/>
+                        <TextBlock Text="{Binding HotspotTempText}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorderStyle}" Margin="3,0,3,0">
+                    <StackPanel>
+                        <TextBlock Text="CORE / MEM CLOCK" Style="{StaticResource CardTitleStyle}"/>
+                        <TextBlock Text="{Binding CoreClockText}" FontSize="18" FontWeight="Bold" Margin="0,6,0,0"/>
+                        <TextBlock Text="{Binding MemClockText}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorderStyle}" Margin="6,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="POWER &amp; FAN" Style="{StaticResource CardTitleStyle}"/>
+                        <TextBlock Text="{Binding PowerText}" FontSize="18" FontWeight="Bold" Margin="0,6,0,0"/>
+                        <TextBlock Text="{Binding FanText}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="VRAM USAGE" Style="{StaticResource CardTitleStyle}"/>
+                        <TextBlock Text="{Binding VramText}" HorizontalAlignment="Right" FontSize="12.5" FontWeight="SemiBold"/>
+                    </DockPanel>
+                    <ProgressBar Value="{Binding VramPercent}" Maximum="100" Height="8"
+                                 Foreground="{DynamicResource GpuBrush}" Background="{DynamicResource BgInputBrush}" BorderThickness="0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="GPU UTILIZATION HISTORY (%)" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,8"/>
+                    <controls:LiveLineChart Height="150" Values="{Binding UtilHistory}" LineBrush="{DynamicResource GpuBrush}" UnitSuffix="%"/>
+                </StackPanel>
+            </Border>
+
+            <UniformGrid Columns="2">
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,6,0">
+                    <StackPanel>
+                        <TextBlock Text="GPU TEMPERATURE HISTORY" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,8"/>
+                        <controls:LiveLineChart Height="130" Values="{Binding TempHistory}" LineBrush="{DynamicResource WarningBrush}" AutoScale="True" UnitSuffix="°"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorderStyle}" Margin="6,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="GPU POWER HISTORY (W)" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,8"/>
+                        <controls:LiveLineChart Height="130" Values="{Binding PowerHistory}" LineBrush="{DynamicResource AccentBrush}" AutoScale="True" UnitSuffix=" W"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

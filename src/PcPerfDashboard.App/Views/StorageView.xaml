@@ -1,0 +1,78 @@
+<UserControl x:Class="PcPerfDashboard.App.Views.StorageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PcPerfDashboard.App.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="Storage" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,14"/>
+
+            <UniformGrid Columns="2" Margin="0,0,0,12">
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,6,0">
+                    <StackPanel>
+                        <TextBlock Text="TOTAL READ SPEED" Style="{StaticResource CardTitleStyle}"/>
+                        <TextBlock Text="{Binding TotalReadText}" Style="{StaticResource MetricValueStyle}" Foreground="{DynamicResource StorageBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorderStyle}" Margin="6,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="TOTAL WRITE SPEED" Style="{StaticResource CardTitleStyle}"/>
+                        <TextBlock Text="{Binding TotalWriteText}" Style="{StaticResource MetricValueStyle}" Foreground="{DynamicResource AccentBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="DISK ACTIVITY HISTORY (MB/s)" Style="{StaticResource CardTitleStyle}"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBlock Text="● Read" Foreground="{DynamicResource StorageBrush}" FontSize="11" Margin="0,0,12,0"/>
+                            <TextBlock Text="● Write" Foreground="{DynamicResource AccentBrush}" FontSize="11"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <controls:LiveLineChart Height="165" Values="{Binding ReadHistory}" SecondaryValues="{Binding WriteHistory}"
+                                            LineBrush="{DynamicResource StorageBrush}" SecondaryLineBrush="{DynamicResource AccentBrush}"
+                                            AutoScale="True" UnitSuffix=" MB/s"/>
+                </StackPanel>
+            </Border>
+
+            <ItemsControl ItemsSource="{Binding Drives}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,10">
+                            <StackPanel>
+                                <DockPanel>
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,8,0">
+                                                <TextBlock Text="{Binding DriveLetter}" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource AccentBrush}"/>
+                                            </Border>
+                                            <TextBlock Text="{Binding ModelName}" FontSize="14.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <TextBlock FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0">
+                                            <Run Text="{Binding Name, Mode=OneWay}"/><Run Text="  •  "/><Run Text="{Binding TypeInfo, Mode=OneWay}"/>
+                                        </TextBlock>
+                                    </StackPanel>
+                                    <StackPanel HorizontalAlignment="Right">
+                                        <TextBlock Text="{Binding SpeedText}" FontSize="12.5" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                                        <TextBlock FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right">
+                                            <Run Text="Activity: "/><Run Text="{Binding ActivityText, Mode=OneWay}"/>
+                                            <Run Text="  •  Response: "/><Run Text="{Binding ResponseTimeText, Mode=OneWay}"/>
+                                            <Run Text="  •  Temp: "/><Run Text="{Binding TempText, Mode=OneWay}"/>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </DockPanel>
+                                <ProgressBar Value="{Binding UsagePercent}" Maximum="100" Height="7" Margin="0,10,0,6"
+                                             Foreground="{DynamicResource StorageBrush}" Background="{DynamicResource BgInputBrush}" BorderThickness="0"/>
+                                <DockPanel>
+                                    <TextBlock Text="{Binding CapacityText}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    <TextBlock Text="{Binding FreeText}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right"/>
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,259 @@
+<UserControl x:Class="PcPerfDashboard.App.Views.OverviewView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PcPerfDashboard.App.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="System Overview" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,14"/>
+
+            <!-- Primary Hardware Cards Row -->
+            <UniformGrid Columns="3" Margin="0,0,0,12">
+                <!-- CPU Card -->
+                <Button Style="{StaticResource InteractiveCardStyle}" Command="{Binding OpenCpuCommand}" Margin="0,0,8,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="60"/>
+                        </Grid.RowDefinitions>
+                        <DockPanel>
+                            <TextBlock Text="CPU" Style="{StaticResource CardTitleStyle}"/>
+                            <TextBlock Text="{Binding CpuTempText}" HorizontalAlignment="Right" FontSize="12"
+                                       Foreground="{DynamicResource CpuBrush}" FontWeight="SemiBold"/>
+                        </DockPanel>
+                        <DockPanel Grid.Row="1" Margin="0,8,0,8">
+                            <controls:GaugeRing Width="52" Height="52" Percentage="{Binding CpuPercent}"
+                                                AccentBrush="{DynamicResource CpuBrush}" Thickness="5" Margin="0,0,12,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding CpuPercentText}" Style="{StaticResource MetricValueStyle}"/>
+                                <TextBlock FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}">
+                                    <Run Text="{Binding CpuClockText, Mode=OneWay}"/><Run Text="  •  "/><Run Text="{Binding CpuPowerText, Mode=OneWay}"/>
+                                </TextBlock>
+                                <TextBlock Text="{Binding CpuSubtitle}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"
+                                           TextTrimming="CharacterEllipsis" MaxWidth="220"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <controls:LiveLineChart Grid.Row="2" Values="{Binding CpuHistory}"
+                                                LineBrush="{DynamicResource CpuBrush}" ShowGrid="False"/>
+                    </Grid>
+                </Button>
+
+                <!-- GPU Card -->
+                <Button Style="{StaticResource InteractiveCardStyle}" Command="{Binding OpenGpuCommand}" Margin="4,0,4,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="60"/>
+                        </Grid.RowDefinitions>
+                        <DockPanel>
+                            <TextBlock Text="GPU" Style="{StaticResource CardTitleStyle}"/>
+                            <TextBlock Text="{Binding GpuTempText}" HorizontalAlignment="Right" FontSize="12"
+                                       Foreground="{DynamicResource GpuBrush}" FontWeight="SemiBold"/>
+                        </DockPanel>
+                        <DockPanel Grid.Row="1" Margin="0,8,0,8">
+                            <controls:GaugeRing Width="52" Height="52" Percentage="{Binding GpuPercent}"
+                                                AccentBrush="{DynamicResource GpuBrush}" Thickness="5" Margin="0,0,12,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding GpuPercentText}" Style="{StaticResource MetricValueStyle}"/>
+                                <TextBlock FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}">
+                                    <Run Text="{Binding GpuClockText, Mode=OneWay}"/><Run Text="  •  "/><Run Text="{Binding GpuPowerText, Mode=OneWay}"/>
+                                </TextBlock>
+                                <TextBlock FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" MaxWidth="220">
+                                    <Run Text="{Binding GpuVramText, Mode=OneWay}"/><Run Text="  •  "/><Run Text="{Binding GpuSubtitle, Mode=OneWay}"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </DockPanel>
+                        <controls:LiveLineChart Grid.Row="2" Values="{Binding GpuHistory}"
+                                                LineBrush="{DynamicResource GpuBrush}" ShowGrid="False"/>
+                    </Grid>
+                </Button>
+
+                <!-- RAM Card -->
+                <Button Style="{StaticResource InteractiveCardStyle}" Command="{Binding OpenMemoryCommand}" Margin="8,0,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="60"/>
+                        </Grid.RowDefinitions>
+                        <DockPanel>
+                            <TextBlock Text="MEMORY" Style="{StaticResource CardTitleStyle}"/>
+                            <TextBlock Text="{Binding RamSpeedText}" HorizontalAlignment="Right" FontSize="11"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        </DockPanel>
+                        <DockPanel Grid.Row="1" Margin="0,8,0,8">
+                            <controls:GaugeRing Width="52" Height="52" Percentage="{Binding RamPercent}"
+                                                AccentBrush="{DynamicResource MemoryBrush}" Thickness="5" Margin="0,0,12,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding RamPercentText}" Style="{StaticResource MetricValueStyle}"/>
+                                <TextBlock Text="{Binding RamUsedText}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <TextBlock Text="{Binding RamAvailableText}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <controls:LiveLineChart Grid.Row="2" Values="{Binding RamHistory}"
+                                                LineBrush="{DynamicResource MemoryBrush}" ShowGrid="False"/>
+                    </Grid>
+                </Button>
+            </UniformGrid>
+
+            <!-- Storage, Network, FPS Row -->
+            <UniformGrid Columns="3" Margin="0,0,0,12">
+                <Button Style="{StaticResource InteractiveCardStyle}" Command="{Binding OpenStorageCommand}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="STORAGE" Style="{StaticResource CardTitleStyle}"/>
+                        <TextBlock Text="{Binding StorageSpeedText}" FontSize="15.5" FontWeight="SemiBold" Margin="0,8,0,6"/>
+                        <ProgressBar Value="{Binding PrimaryDrivePercent}" Maximum="100" Height="6"
+                                     Foreground="{DynamicResource StorageBrush}" Background="{DynamicResource BgInputBrush}"
+                                     BorderThickness="0" Margin="0,0,0,6"/>
+                        <TextBlock Text="{Binding StorageSummaryText}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"
+                                   TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Style="{StaticResource InteractiveCardStyle}" Command="{Binding OpenNetworkCommand}" Margin="4,0,4,0">
+                    <StackPanel>
+                        <TextBlock Text="NETWORK" Style="{StaticResource CardTitleStyle}"/>
+                        <Grid Margin="0,8,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Download" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
+                                <TextBlock Text="{Binding NetworkDownText}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource NetworkBrush}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Upload" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
+                                <TextBlock Text="{Binding NetworkUpText}" FontSize="16" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="{Binding NetworkAdapterText}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"
+                                   TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Button>
+
+                <Border Style="{StaticResource CardBorderStyle}" Margin="8,0,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="44"/>
+                        </Grid.RowDefinitions>
+                        <DockPanel>
+                            <TextBlock Text="FPS MONITOR" Style="{StaticResource CardTitleStyle}" VerticalAlignment="Center"/>
+                            <Button Style="{StaticResource ActionButtonStyle}" HorizontalAlignment="Right"
+                                    Command="{Binding ToggleFpsRecordingCommand}" Padding="8,3" FontSize="11">
+                                <TextBlock>
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="Start Record"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsFpsRecording}" Value="True">
+                                                    <Setter Property="Text" Value="Stop Record"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Button>
+                        </DockPanel>
+                        <StackPanel Grid.Row="1" Margin="0,6,0,4">
+                            <TextBlock Text="{Binding FpsCurrentText}" FontSize="20" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding FpsStatsText}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{Binding FpsStatusText}" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                        <controls:LiveLineChart Grid.Row="2" Values="{Binding FrameTimeHistory}"
+                                                LineBrush="{DynamicResource AccentBrush}" AutoScale="True" ShowGrid="False"/>
+                    </Grid>
+                </Border>
+            </UniformGrid>
+
+            <!-- System Health Section -->
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="SYSTEM HEALTH" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,10"/>
+                    <ItemsControl ItemsSource="{Binding HealthItems}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="4"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                        BorderThickness="1" CornerRadius="8" Padding="10" Margin="4">
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <Ellipse Width="8" Height="8" Fill="{Binding Level, Converter={StaticResource TempLevelBrush}}"
+                                                     Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding Name}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                            <TextBlock Text="{Binding StatusText}" HorizontalAlignment="Right" FontSize="11.5" FontWeight="SemiBold"/>
+                                        </DockPanel>
+                                        <TextBlock Text="{Binding DetailText}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"
+                                                   TextTrimming="CharacterEllipsis" Margin="0,4,0,0" ToolTip="{Binding DetailText}"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Temperatures & Fans Row -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,6,0">
+                    <StackPanel>
+                        <TextBlock Text="TEMPERATURES" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,10"/>
+                        <ItemsControl ItemsSource="{Binding Temperatures}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,0,0,8">
+                                        <Ellipse Width="8" Height="8" Fill="{Binding Level, Converter={StaticResource TempLevelBrush}}"
+                                                 Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Label}" FontSize="12.5" FontWeight="Medium"/>
+                                            <TextBlock Text="{Binding Source}" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding ValueText}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                   FontSize="12.5" FontWeight="SemiBold"/>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBorderStyle}" Grid.Column="1" Margin="6,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="FAN SENSORS" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding FansEmptyMessage}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}"
+                                   TextWrapping="Wrap"
+                                   Visibility="{Binding Fans.Count, Converter={StaticResource CountToVis}}"/>
+                        <ItemsControl ItemsSource="{Binding Fans}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,0,0,8">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" FontSize="12.5" FontWeight="Medium"/>
+                                            <TextBlock Text="{Binding Source}" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding RpmText}" FontSize="12.5" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding PercentText}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="6,0,0,0"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

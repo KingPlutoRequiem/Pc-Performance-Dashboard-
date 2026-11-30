@@ -1,0 +1,58 @@
+<UserControl x:Class="PcPerfDashboard.App.Views.OverlayControlView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <DockPanel Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Performance Overlay" Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBlock Text="Floating, draggable, always-on-top hardware telemetry HUD" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                </StackPanel>
+                <Button Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Right" Command="{Binding ToggleOverlayCommand}">
+                    <TextBlock>
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="Show Overlay"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsOverlayVisible}" Value="True">
+                                        <Setter Property="Text" Value="Hide Overlay"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Button>
+            </DockPanel>
+
+            <UniformGrid Columns="2">
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,6,0">
+                    <StackPanel>
+                        <TextBlock Text="LAYOUT &amp; TRANSPARENCY" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,12"/>
+                        <DockPanel Margin="0,0,0,10">
+                            <TextBlock Text="Overlay Layout" VerticalAlignment="Center"/>
+                            <ComboBox ItemsSource="{Binding LayoutOptions}" SelectedItem="{Binding Layout}" Width="140" HorizontalAlignment="Right"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,0,0,10">
+                            <TextBlock Text="Opacity" VerticalAlignment="Center"/>
+                            <Slider Minimum="0.35" Maximum="1.0" Value="{Binding Opacity}" Width="140" HorizontalAlignment="Right"/>
+                        </DockPanel>
+                        <CheckBox Content="Always on top" IsChecked="{Binding AlwaysOnTop}" Margin="0,0,0,8"/>
+                        <CheckBox Content="Auto-show overlay when a registered game launches" IsChecked="{Binding AutoShowOnGame}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBorderStyle}" Margin="6,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="VISIBLE OVERLAY METRICS" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,12"/>
+                        <CheckBox Content="FPS &amp; 1% Low (RTSS)" IsChecked="{Binding ShowFps}" Margin="0,0,0,8"/>
+                        <CheckBox Content="CPU Utilization &amp; Clock" IsChecked="{Binding ShowCpu}" Margin="0,0,0,8"/>
+                        <CheckBox Content="GPU Utilization &amp; Power" IsChecked="{Binding ShowGpu}" Margin="0,0,0,8"/>
+                        <CheckBox Content="RAM Usage (Gaming / Advanced)" IsChecked="{Binding ShowRam}" Margin="0,0,0,8"/>
+                        <CheckBox Content="Temperatures" IsChecked="{Binding ShowTemps}" Margin="0,0,0,8"/>
+                        <CheckBox Content="Network Throughput (Advanced)" IsChecked="{Binding ShowNetwork}"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

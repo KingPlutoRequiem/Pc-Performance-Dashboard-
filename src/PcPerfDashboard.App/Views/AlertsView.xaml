@@ -1,0 +1,57 @@
+<UserControl x:Class="PcPerfDashboard.App.Views.AlertsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="Alerts &amp; Thresholds" Style="{StaticResource SectionTitleStyle}"/>
+                <TextBlock Text="{Binding ActiveCount, StringFormat={}{0} active alert(s) • Configure thresholds in Settings}"
+                           FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+            </StackPanel>
+            <Button Style="{StaticResource ActionButtonStyle}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Command="{Binding ClearHistoryCommand}" Content="Clear History"/>
+        </DockPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="ACTIVE ALERTS" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,8"/>
+                <TextBlock Text="No active alerts — all monitored thresholds normal." FontSize="12" Foreground="{DynamicResource TextMutedBrush}"
+                           Visibility="{Binding ActiveAlerts.Count, Converter={StaticResource CountToVis}}"/>
+                <ItemsControl ItemsSource="{Binding ActiveAlerts}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel Margin="0,0,0,6">
+                                <Ellipse Width="8" Height="8" Fill="{Binding Severity, Converter={StaticResource HealthStatusBrush}}" Margin="0,0,8,0"/>
+                                <TextBlock Text="{Binding RuleName}" FontWeight="SemiBold" Width="180"/>
+                                <TextBlock Text="{Binding Message}" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="ALERT HISTORY" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,8"/>
+                <ListBox ItemsSource="{Binding AlertHistory}" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextSecondaryBrush}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel Margin="0,2">
+                                <TextBlock Text="{Binding TimestampUtc, StringFormat=[{0:HH:mm:ss}] }" FontFamily="Consolas" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                                <TextBlock Text="{Binding RuleName}" FontWeight="SemiBold" Margin="6,0" Foreground="{Binding Severity, Converter={StaticResource HealthStatusBrush}}"/>
+                                <TextBlock Text="{Binding Message}" FontSize="12"/>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>
