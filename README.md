@@ -23,11 +23,7 @@
 
 It never fabricates sensor values—when a hardware sensor or driver metric is unavailable or requires Windows Administrator privileges, the interface clearly states why.
 
-## Screenshots
 
-> Add your PNG files into [`assets/screenshots/`](assets/screenshots/HOW_TO_ADD_SCREENSHOTS.md) and uncomment the sections below before publishing.
-
-<!--
 ### System Overview & Hardware Monitoring
 | System Overview | CPU Monitoring |
 | :---: | :---: |
@@ -58,7 +54,7 @@ It never fabricates sensor values—when a hardware sensor or driver metric is u
 | 24-Hour Performance History | Settings & Guided Onboarding |
 | :---: | :---: |
 | ![Performance History](assets/screenshots/history.png) | ![Settings](assets/screenshots/settings.png) |
--->
+
 
 ## Key Features
 
